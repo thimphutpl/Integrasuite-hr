@@ -139,11 +139,7 @@ class EmployeeSeparationClearance(Document):
             return
 
         if not emp.relieving_date:
-            frappe.throw(
-                _("Set the Relieving Date on Employee {0} before submitting the clearance.").format(
-                    emp.name
-                )
-            )
+            emp.relieving_date = nowdate()
 
         separation = frappe.get_doc("Employee Separation", self.employee_separation_id)
         emp.status = "Left"
